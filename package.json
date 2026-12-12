@@ -1,0 +1,9 @@
+{
+  "name": "kombo",
+  "version": "1.0.0",
+  "description": "KOMBO — Le jeu qui nous rassemble. Plateforme de jeux multijoueurs (téléphones = manettes).",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/code.test.js && node test/panique.test.js && node test/pont.test.js && node test/hub.test.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "qrcode": "^1.5.4", "ws": "^8.18.0" }
+}

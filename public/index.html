@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOMBO — Le jeu qui nous rassemble</title>
+<meta name="description" content="Plateforme de jeux multijoueurs : chaque téléphone est une manette, un écran partagé affiche la partie.">
+<meta name="theme-color" content="#0a0a3a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KOMBO">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/css/kombo.css">
+<link rel="stylesheet" href="/css/code.css">
+<link rel="stylesheet" href="/css/panique.css">
+<link rel="stylesheet" href="/css/pont.css">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="app"></div>
+<div id="net" role="status">Reconnexion…</div>
+<div id="toast" class="toast" role="status"></div>
+<button id="snd" aria-label="Activer ou couper le son" title="Ambiance sonore">🔇</button>
+<noscript><p style="padding:24px">KOMBO nécessite JavaScript.</p></noscript>
+<script src="/js/fx.js"></script>
+<script src="/js/catalog.js"></script>
+<script src="/js/intros.js"></script>
+<script src="/js/games/code.js"></script>
+<script src="/js/games/panique.js"></script>
+<script src="/js/games/pont.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

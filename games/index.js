@@ -1,0 +1,7 @@
+'use strict';
+// Registre des jeux jouables. Pour ajouter un jeu : créer games/<id>.js (voir CONTRACT.md) et l'ajouter ici,
+// puis ajouter ses métadonnées d'affichage dans public/js/catalog.js et son rendu dans public/js/games/<id>.js.
+const list = [require('./code'), require('./panique'), require('./pont')];
+const games = {};
+for (const g of list) games[g.id] = g;
+module.exports = games;
