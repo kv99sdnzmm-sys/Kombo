@@ -1,0 +1,87 @@
+/* L'IMPOSTEUR — néons acides sur noir violacé, motif de masques / bandes de danger */
+.g-imposteur{--ac:#c6ff3d;--mg:#ff2d95;--deep:#14061f;
+  background:repeating-linear-gradient(135deg,rgba(198,255,61,.035) 0 22px,transparent 22px 44px),radial-gradient(110% 80% at 50% 0%,#3a0f5e 0%,#14061f 60%,#080210 100%)}
+.g-imposteur .im-scr{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,20px);min-height:0}
+.g-imposteur .im-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.g-imposteur .im-logo{font-weight:900;letter-spacing:.16em;font-size:clamp(1.1rem,3.4vmin,2.4rem);color:var(--ac);text-shadow:0 0 18px rgba(198,255,61,.5)}
+.g-imposteur .im-theme{font-weight:800;font-size:clamp(.95rem,2.8vmin,1.9rem);padding:.3em .9em;border-radius:99px;background:rgba(255,45,149,.2);border:2px solid var(--mg)}
+.g-imposteur .im-rd{font-size:clamp(.95rem,2.8vmin,1.9rem);font-weight:700}
+.g-imposteur .im-rd b{color:var(--ac);font-size:1.3em}
+.g-imposteur .im-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,28px);text-align:center;animation:im-in .5s cubic-bezier(.2,1,.3,1) both}
+@keyframes im-in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.g-imposteur .im-phase{display:flex;align-items:center;gap:clamp(10px,2vmin,24px);text-align:left}
+.g-imposteur .im-phase .ic{font-size:clamp(2.6rem,10vmin,6rem);animation:im-float 3s ease-in-out infinite}
+@keyframes im-float{50%{transform:translateY(-8px) rotate(4deg)}}
+.g-imposteur .im-pt{font-weight:900;font-size:clamp(1.6rem,6.4vmin,4.4rem);line-height:1;text-transform:uppercase}
+.g-imposteur .im-ps{font-size:clamp(.9rem,2.6vmin,1.8rem);opacity:.75}
+.g-imposteur .im-note{font-size:clamp(1rem,3vmin,2rem);font-weight:700;color:#ffe9a8}
+.g-imposteur .im-sub{font-size:clamp(.9rem,2.6vmin,1.7rem);opacity:.8}
+.g-imposteur .im-ppl{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,20px);justify-content:center}
+.g-imposteur .im-p{display:flex;flex-direction:column;align-items:center;gap:2px;padding:clamp(6px,1.2vmin,14px);border-radius:16px;background:rgba(255,255,255,.07);border:2px solid transparent;min-width:clamp(80px,13vmin,150px);transition:.3s}
+.g-imposteur .im-p b{font-size:clamp(.8rem,2.2vmin,1.5rem);max-width:10ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-imposteur .im-p i{font-style:normal;font-size:clamp(.7rem,1.8vmin,1.2rem);color:var(--ac);font-weight:800}
+.g-imposteur .im-p.ok{border-color:var(--ac);background:rgba(198,255,61,.14);transform:translateY(-4px)}
+.g-imposteur .im-p.off{opacity:.35;filter:grayscale(1)}
+.g-imposteur .im-spot{display:flex;flex-direction:column;align-items:center;gap:6px;animation:im-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes im-pop{from{transform:scale(.6);opacity:0}}
+.g-imposteur .im-spot .av{box-shadow:0 0 0 6px var(--ac),0 0 50px rgba(198,255,61,.55)}
+.g-imposteur .im-spn{font-weight:900;font-size:clamp(1.8rem,7vmin,4.6rem)}
+.g-imposteur .im-spl{font-size:clamp(1rem,3vmin,2rem);opacity:.8}
+.g-imposteur .im-order{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.g-imposteur .im-order span{opacity:.4;transition:.3s;border-radius:50%}
+.g-imposteur .im-order .cur{opacity:1;transform:scale(1.3);box-shadow:0 0 0 3px var(--ac)}
+.g-imposteur .im-order .past{opacity:.75;filter:grayscale(.6)}
+.g-imposteur .im-time{display:flex;align-items:center;gap:12px;width:min(90%,900px)}
+.g-imposteur .im-time .tbar{flex:1;height:12px}
+.g-imposteur .im-time .secs{font-weight:900;font-size:clamp(1.2rem,4vmin,2.6rem);min-width:2ch;color:var(--ac)}
+.g-imposteur .im-board{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(94%,720px)}
+.g-imposteur .im-board li{display:flex;align-items:center;gap:12px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);animation:im-in .5s calc(var(--i)*60ms) both;font-size:clamp(.9rem,2.6vmin,1.7rem)}
+.g-imposteur .im-board b{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-imposteur .im-board .r{font-weight:900;color:var(--mg);min-width:1.2em}
+.g-imposteur .im-board .s{font-weight:900;color:var(--ac)}
+.g-imposteur .im-board em{font-style:normal;font-weight:800;color:#7dffb0}
+.g-imposteur .im-reveal{display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,18px);align-items:center;width:100%}
+.g-imposteur .im-words{display:flex;gap:clamp(8px,2vmin,24px);justify-content:center;flex-wrap:wrap}
+.g-imposteur .im-words .w{padding:clamp(8px,1.6vmin,18px) clamp(14px,3vmin,34px);border-radius:18px;background:rgba(255,255,255,.08);animation:im-flip .7s both}
+.g-imposteur .im-words .w small{display:block;font-size:clamp(.65rem,1.7vmin,1.1rem);opacity:.7;text-transform:uppercase;letter-spacing:.1em}
+.g-imposteur .im-words .w b{font-size:clamp(1.3rem,5vmin,3.4rem)}
+.g-imposteur .im-words .civ{border:2px solid var(--ac)}
+.g-imposteur .im-words .imp{border:2px solid var(--mg);animation-delay:.25s}
+@keyframes im-flip{from{transform:rotateX(90deg);opacity:0}}
+.g-imposteur .im-imps{display:flex;gap:14px;justify-content:center}
+.g-imposteur .im-mask{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:clamp(.9rem,2.4vmin,1.6rem)}
+.g-imposteur .im-mask::before{content:"🎭";font-size:1.6em}
+.g-imposteur .im-mask.caught .av{box-shadow:0 0 0 5px var(--mg);animation:im-shake .6s}
+@keyframes im-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.g-imposteur .im-verdict,.g-imposteur .im-gres{font-size:clamp(1rem,3vmin,2rem);font-weight:800;padding:.3em 1em;border-radius:99px}
+.g-imposteur .good{background:rgba(61,220,74,.22);color:#aaffb2}
+.g-imposteur .bad{background:rgba(255,77,94,.22);color:#ffb3bb}
+.g-imposteur .im-big{font-size:clamp(4rem,18vmin,10rem);animation:im-float 3s infinite}
+
+/* manette */
+.g-imposteur .im-pad{display:flex;flex-direction:column;gap:14px;min-height:100%;animation:im-in .4s both}
+.g-imposteur .im-padhead{display:flex;justify-content:space-between;font-weight:700;opacity:.8;font-size:.9rem}
+.g-imposteur .im-card{margin-top:6px;padding:28px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#4b1280,#1c0733);border:2px solid var(--ac);box-shadow:0 0 40px rgba(198,255,61,.3);display:flex;flex-direction:column;gap:10px;animation:im-flip .8s both}
+.g-imposteur .im-card.blank{border-color:var(--mg);box-shadow:0 0 40px rgba(255,45,149,.4)}
+.g-imposteur .im-card small{text-transform:uppercase;letter-spacing:.14em;opacity:.7}
+.g-imposteur .im-card b{font-size:clamp(2rem,11vw,3.4rem);line-height:1.05;color:var(--ac);word-break:break-word}
+.g-imposteur .im-card.blank b{color:var(--mg)}
+.g-imposteur .im-card span{opacity:.8}
+.g-imposteur .im-act{width:100%;min-height:64px}
+.g-imposteur .im-turn{text-align:center;padding:16px;border-radius:20px;background:rgba(255,255,255,.07)}
+.g-imposteur .im-turn .ic{font-size:2.6rem}
+.g-imposteur .im-turn.mine{background:rgba(198,255,61,.16);border:2px solid var(--ac);animation:im-pulse 1.2s infinite}
+@keyframes im-pulse{50%{box-shadow:0 0 30px rgba(198,255,61,.5)}}
+.g-imposteur .im-turn p{opacity:.8;margin:.3em 0 0}
+.g-imposteur .im-ask{margin:6px 0}
+.g-imposteur .im-vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-imposteur .im-vgrid.one{grid-template-columns:1fr}
+.g-imposteur .im-vb{min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.15);color:#fff;font-size:1rem;font-weight:700;text-align:left;transition:.15s}
+.g-imposteur .im-vb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.g-imposteur .im-vb.on{background:rgba(255,45,149,.3);border-color:var(--mg);transform:scale(1.03)}
+.g-imposteur .im-vb:active{transform:scale(.96)}
+.g-imposteur .im-hold{min-height:56px;border-radius:14px;border:2px dashed rgba(198,255,61,.6);background:rgba(198,255,61,.08);color:#fff;font-weight:700;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.g-imposteur .im-hold .rev{display:none;color:var(--ac);font-weight:900;font-size:1.3rem}
+.g-imposteur .im-hold:active .cover{display:none}
+.g-imposteur .im-hold:active .rev{display:inline}
+@media (prefers-reduced-motion:reduce){.g-imposteur *{animation:none!important}}

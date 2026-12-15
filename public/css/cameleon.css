@@ -1,0 +1,89 @@
+/* LE CAMÉLÉON — écailles hexagonales, teinte globale qui change avec la règle */
+.g-cameleon{--rc:#3ddc4a;--rc2:#0e5c2a;
+  background:radial-gradient(110% 80% at 50% 0%,var(--rc2) 0%,#06130c 70%),#06130c;transition:background .8s}
+.g-cameleon::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:radial-gradient(circle at 50% 50%,transparent 0 9px,var(--rc) 10px 11px,transparent 12px);background-size:36px 31px;animation:cm-scales 14s linear infinite}
+@keyframes cm-scales{to{background-position:72px 62px}}
+.g-cameleon .rl-normal{--rc:#3ddc4a;--rc2:#0e5c2a}
+.g-cameleon .rl-miroir{--rc:#b583ff;--rc2:#3d1b78}
+.g-cameleon .rl-lent{--rc:#ffb21e;--rc2:#6a4200}
+.g-cameleon .rl-double{--rc:#ffe14d;--rc2:#6b5a00}
+.g-cameleon .rl-premier{--rc:#ff4d5e;--rc2:#6e1020}
+.g-cameleon .rl-rafle{--rc:#1fd8ff;--rc2:#07506a}
+.g-cameleon .rl-risque{--rc:#ff3fa4;--rc2:#6a0a44}
+.g-cameleon .cm-scr,.g-cameleon .cm-pad{position:relative;background:radial-gradient(110% 70% at 50% 0%,var(--rc2),transparent 75%)}
+.g-cameleon .cm-scr{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,20px);min-height:0}
+.g-cameleon .cm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+.g-cameleon .cm-logo{font-weight:900;letter-spacing:.14em;font-size:clamp(1.1rem,3.4vmin,2.4rem);color:var(--rc);text-shadow:0 0 18px var(--rc)}
+.g-cameleon .cm-rule{font-weight:900;font-size:clamp(.95rem,3vmin,2rem);padding:.3em 1em;border-radius:99px;background:rgba(0,0,0,.35);border:3px solid var(--rc);color:#fff;transition:.5s}
+.g-cameleon .cm-q{font-size:clamp(.95rem,2.8vmin,1.9rem);font-weight:700}
+.g-cameleon .cm-q b{color:var(--rc);font-size:1.3em}
+.g-cameleon .cm-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vmin,26px);text-align:center;position:relative;animation:cm-in .5s cubic-bezier(.2,1,.3,1) both}
+@keyframes cm-in{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.g-cameleon .cm-bigemoji{font-size:clamp(4rem,18vmin,10rem);animation:cm-hue 4s linear infinite}
+@keyframes cm-hue{to{filter:hue-rotate(360deg)}}
+.g-cameleon .cm-newrule{font-weight:900;letter-spacing:.18em;font-size:clamp(1.2rem,4.4vmin,3rem);color:var(--rc);animation:cm-blink .8s steps(2) 4}
+.g-cameleon .cm-newrule.sm{font-size:1.1rem;text-align:center;margin-top:8px}
+@keyframes cm-blink{50%{opacity:.25}}
+.g-cameleon .cm-rulecard{padding:clamp(16px,3.4vmin,40px);border-radius:28px;background:rgba(0,0,0,.4);border:4px solid var(--rc);box-shadow:0 0 60px var(--rc);max-width:min(92%,1000px);animation:cm-flipin .8s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes cm-flipin{from{transform:rotateY(90deg) scale(.7);opacity:0}}
+.g-cameleon .cm-rulecard .ic{font-size:clamp(3rem,13vmin,8rem);line-height:1}
+.g-cameleon .cm-rulecard .nm{font-weight:900;font-size:clamp(1.6rem,6.4vmin,4.4rem);text-transform:uppercase;line-height:1.05;margin:.1em 0}
+.g-cameleon .cm-rulecard .tx{font-size:clamp(1rem,3vmin,2rem);opacity:.9}
+.g-cameleon .cm-sub{font-size:clamp(.9rem,2.6vmin,1.7rem);opacity:.8}
+.g-cameleon .cm-cat{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.7rem,2vmin,1.3rem);color:var(--rc)}
+.g-cameleon .cm-qt{font-weight:900;font-size:clamp(1.4rem,5.2vmin,3.6rem);line-height:1.12;max-width:min(94%,1400px);margin:0}
+.g-cameleon .cm-qt.pad{font-size:clamp(1.2rem,6vw,1.8rem);text-align:center}
+.g-cameleon .cm-big{font-weight:900;font-size:clamp(2.4rem,11vmin,7rem);line-height:1.1;letter-spacing:.04em;animation:cm-pop .4s cubic-bezier(.2,1.6,.4,1) both}
+.g-cameleon .cm-big.small{font-size:clamp(1.4rem,6vmin,3.6rem);letter-spacing:.1em;word-break:break-word}
+@keyframes cm-pop{from{transform:scale(.5);opacity:0}}
+.g-cameleon .cm-choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vmin,18px);width:min(96%,1200px)}
+.g-cameleon .cm-c{display:flex;align-items:center;gap:12px;min-height:56px;padding:clamp(8px,1.6vmin,18px) clamp(10px,2vmin,22px);border-radius:18px;
+  background:rgba(0,0,0,.38);border:3px solid rgba(255,255,255,.18);color:#fff;font-size:clamp(1rem,3.4vmin,2.4rem);font-weight:800;text-align:left;transition:.25s}
+.g-cameleon .cm-c .L{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--rc);color:#06130c;font-weight:900}
+.g-cameleon .cm-c b{flex:1;line-height:1.1}
+.g-cameleon .cm-c.c0 .L{background:#ff4d5e}.g-cameleon .cm-c.c1 .L{background:#1fa2ff}.g-cameleon .cm-c.c2 .L{background:#ffd23f}.g-cameleon .cm-c.c3 .L{background:#3ddc4a}
+.g-cameleon button.cm-c:active{transform:scale(.95)}
+.g-cameleon .cm-c.mine{border-color:#fff;background:rgba(255,255,255,.22);transform:scale(1.03)}
+.g-cameleon .cm-c[disabled]{opacity:1}
+.g-cameleon .cm-c[disabled]:not(.mine){opacity:.45}
+.g-cameleon .cm-c.right{background:rgba(61,220,74,.35);border-color:#3ddc4a;animation:cm-pop .5s both}
+.g-cameleon .cm-c.dim{opacity:.4}
+.g-cameleon .cm-c.real{opacity:.85;border-style:dashed;border-color:#fff}
+.g-cameleon .cm-reminder{font-size:clamp(.9rem,2.6vmin,1.8rem);padding:.4em 1.2em;border-radius:99px;background:rgba(0,0,0,.4);border:2px solid var(--rc)}
+.g-cameleon .cm-who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.g-cameleon .cm-who span{opacity:.35;transition:.3s;border-radius:50%}
+.g-cameleon .cm-who span.on{opacity:1;box-shadow:0 0 0 3px var(--rc);transform:translateY(-3px)}
+.g-cameleon .cm-time{display:flex;align-items:center;gap:12px;width:min(92%,900px)}
+.g-cameleon .cm-time .tbar{flex:1;height:12px}
+.g-cameleon .cm-time .tbar>i{background:linear-gradient(90deg,var(--rc),#fff)}
+.g-cameleon .cm-time .secs{font-weight:900;font-size:clamp(1.2rem,4vmin,2.6rem);min-width:2ch;color:var(--rc)}
+.g-cameleon .cm-board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px;width:min(96%,1100px)}
+.g-cameleon .cm-board li{display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.35);font-size:clamp(.85rem,2.4vmin,1.6rem);animation:cm-in .4s calc(var(--i)*50ms) both}
+.g-cameleon .cm-board li.off{opacity:.4}
+.g-cameleon .cm-board b{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-cameleon .cm-board .r{font-weight:900;color:var(--rc);min-width:1.1em}
+.g-cameleon .cm-board .s{font-weight:900}
+.g-cameleon .cm-board em{font-style:normal;font-weight:900;color:#7dffb0}
+.g-cameleon .cm-board em.neg{color:#ff8a96}
+
+/* manette */
+.g-cameleon .cm-pad{display:flex;flex-direction:column;gap:12px;min-height:100%;animation:cm-in .4s both}
+.g-cameleon .cm-padhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:.9rem;position:relative}
+.g-cameleon .cm-pill{padding:.25em .8em;border-radius:99px;border:2px solid var(--rc);background:rgba(0,0,0,.35)}
+.g-cameleon .cm-pad .cm-choices{grid-template-columns:1fr 1fr;width:100%;position:relative}
+.g-cameleon .cm-pad .cm-c{min-height:84px;font-size:1.1rem;flex-direction:column;justify-content:center;text-align:center;gap:6px}
+.g-cameleon .cm-pad .cm-c b{flex:none}
+.g-cameleon .cm-hint{font-size:.9rem;opacity:.85;text-align:center;position:relative}
+.g-cameleon .cm-pad .cm-cat{text-align:center;position:relative}
+.g-cameleon .cm-pad .cm-qt,.g-cameleon .cm-pad .cm-big{position:relative}
+.g-cameleon .cm-pad .cm-big{text-align:center}
+.g-cameleon .cm-sent{text-align:center;font-weight:700;color:var(--rc);position:relative}
+.g-cameleon .cm-res{text-align:center;padding:26px 10px;border-radius:24px;background:rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.2);position:relative;animation:cm-pop .5s both}
+.g-cameleon .cm-res .pts{font-size:4.4rem;font-weight:900;line-height:1}
+.g-cameleon .cm-res.win{border-color:#3ddc4a;box-shadow:0 0 40px rgba(61,220,74,.5)}.g-cameleon .cm-res.win .pts{color:#7dffb0}
+.g-cameleon .cm-res.lose{border-color:#ff4d5e}.g-cameleon .cm-res.lose .pts{color:#ff8a96}
+.g-cameleon .cm-res .msg{font-size:1.3rem;font-weight:800;margin-top:6px}
+.g-cameleon .cm-mini{text-align:center;opacity:.9;position:relative}
+.g-cameleon .cm-mini b{color:var(--rc);font-size:1.3em}
+@media (prefers-reduced-motion:reduce){.g-cameleon *,.g-cameleon::before{animation:none!important}}

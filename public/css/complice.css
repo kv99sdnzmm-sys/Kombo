@@ -1,0 +1,66 @@
+/* LE COMPLICE — nuit émeraude / corail, boussole et constellation */
+.g-complice{--em:#2de2a6;--co:#ff6f61;--sa:#ffd27a;
+  background:radial-gradient(50% 40% at 15% 20%,rgba(45,226,166,.18),transparent 70%),radial-gradient(50% 40% at 85% 85%,rgba(255,111,97,.2),transparent 70%),linear-gradient(180deg,#07142e,#0f1b4a 70%,#1a1050)}
+.g-complice .cp-scr{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,20px);min-height:0}
+.g-complice .cp-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.g-complice .cp-logo{font-weight:900;letter-spacing:.14em;font-size:clamp(1.1rem,3.4vmin,2.4rem);background:linear-gradient(90deg,var(--em),var(--sa),var(--co));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+.g-complice .cp-tag{font-weight:800;padding:.3em .9em;border-radius:99px;background:rgba(255,255,255,.12);font-size:clamp(.8rem,2.2vmin,1.4rem)}
+.g-complice .cp-m{font-weight:700;font-size:clamp(.9rem,2.4vmin,1.6rem)}.g-complice .cp-m b{color:var(--sa);font-size:1.3em}
+.g-complice .cp-sc{font-weight:900;color:var(--sa);font-size:clamp(1rem,3vmin,2rem)}
+.g-complice .cp-roles{display:flex;gap:clamp(8px,2vmin,24px);flex-wrap:wrap}
+.g-complice .cp-role{flex:1 1 220px;display:flex;align-items:center;gap:10px;padding:.5em 1em;border-radius:18px;background:rgba(255,255,255,.08);font-size:clamp(.9rem,2.4vmin,1.6rem);animation:cp-in .5s both}
+.g-complice .cp-role em{font-style:normal;font-weight:900;letter-spacing:.08em;font-size:.75em}
+.g-complice .cp-role.g em{color:var(--em)}.g-complice .cp-role.p em{color:var(--co)}
+@keyframes cp-in{from{opacity:0;transform:translateY(14px)}}
+.g-complice .cp-intro{margin:auto;text-align:center;font-size:clamp(1.3rem,5vmin,3.4rem);font-weight:700;line-height:1.25;max-width:24ch;animation:cp-in .6s both}
+.g-complice .cp-intro b{color:var(--sa)}.g-complice .cp-intro.sm{font-size:1.15rem;margin:8px 0}
+.g-complice .cp-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,.8fr) 1.4fr;gap:clamp(10px,2vmin,28px);align-items:center}
+.g-complice .cp-hints{display:flex;flex-direction:column;gap:8px}
+.g-complice .cp-hcount{font-weight:800;font-size:clamp(.85rem,2.2vmin,1.4rem);opacity:.9}.g-complice .cp-hcount b{color:var(--em);font-size:1.4em}
+.g-complice .cp-chips{display:flex;flex-direction:column;gap:8px}
+.g-complice .cp-chip{padding:.5em 1em;border-radius:16px;background:linear-gradient(135deg,rgba(45,226,166,.28),rgba(45,226,166,.1));box-shadow:inset 0 0 0 2px rgba(45,226,166,.6);font-weight:800;font-size:clamp(1rem,3vmin,2rem);animation:cp-pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.g-complice .cp-wait{opacity:.6;font-style:italic;font-size:clamp(.9rem,2.4vmin,1.5rem)}
+@keyframes cp-pop{from{opacity:0;transform:translateX(-24px) scale(.9)}}
+.g-complice .cp-board{display:flex;justify-content:center}
+.g-complice .cp-words{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.2vmin,14px);width:100%}
+.g-complice .cp-w{min-height:56px;display:grid;place-items:center;padding:.4em;border-radius:16px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);font-weight:800;text-transform:capitalize;font-size:clamp(1rem,3.2vmin,2.2rem);transition:.2s;text-align:center}
+.g-complice .cp-w.sel{background:rgba(255,210,122,.25);box-shadow:0 0 0 4px var(--sa);transform:scale(1.04)}
+.g-complice .cp-w.struck{opacity:.28;text-decoration:line-through}
+.g-complice .cp-w.target{background:rgba(45,226,166,.3);box-shadow:0 0 0 4px var(--em),0 0 30px rgba(45,226,166,.5)}
+.g-complice .cp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,1vmin,10px);width:min(100%,62vmin)}
+.g-complice .cp-board.sm .cp-grid{width:min(100%,340px)}
+.g-complice .cp-c{aspect-ratio:1;min-height:56px;border-radius:14px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);display:grid;place-items:center;font-size:clamp(1.3rem,5vmin,3rem);transition:.15s}
+.g-complice .cp-board.sm .cp-c{min-height:56px;font-size:1.7rem}
+.g-complice .cp-c.land{background:rgba(255,255,255,.16)}
+.g-complice .cp-c.sel{box-shadow:0 0 0 4px var(--sa);background:rgba(255,210,122,.25)}
+.g-complice .cp-c.struck{opacity:.4;color:var(--co)}
+.g-complice .cp-c.target{background:rgba(45,226,166,.3);box-shadow:0 0 0 4px var(--em);animation:cp-pulse 1.4s ease-in-out infinite}
+.g-complice .cp-c.on{background:linear-gradient(135deg,var(--em),#1aa7ff);box-shadow:0 0 18px rgba(45,226,166,.5)}
+.g-complice .cp-c.diff{box-shadow:0 0 0 3px var(--co)}
+@keyframes cp-pulse{50%{transform:scale(1.06)}}
+.g-complice .cp-c:active{transform:scale(.92)}
+.g-complice .cp-foot{text-align:center;font-weight:800;font-size:clamp(1rem,2.8vmin,1.8rem);color:var(--sa)}.g-complice .cp-foot i{font-style:normal;opacity:.25}
+.g-complice .cp-time{display:flex;align-items:center;gap:12px}.g-complice .cp-time .tbar{flex:1;height:12px}.g-complice .cp-time .secs{font-weight:900;font-size:clamp(1rem,3vmin,2rem);min-width:2.4ch;text-align:right}
+.g-complice .cp-verdict{text-align:center;font-weight:900;font-size:clamp(1.3rem,5vmin,3.4rem);padding:.3em .9em;border-radius:99px;align-self:center;animation:cp-in .5s both}
+.g-complice .cp-verdict.ok{background:linear-gradient(90deg,#1fb85a,var(--em));color:#04212a}.g-complice .cp-verdict.ko{background:rgba(255,77,94,.35)}
+.g-complice .cp-reveal{text-align:center;font-size:clamp(1.1rem,3.6vmin,2.4rem)}.g-complice .cp-reveal b{color:var(--sa)}
+.g-complice .shake{animation:cp-shake .45s}@keyframes cp-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* manette */
+.g-complice .cp-pad{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.g-complice .cp-padtop{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.g-complice .cp-badge{text-align:center;font-weight:900;padding:.5em;border-radius:14px}
+.g-complice .cp-badge.g{background:rgba(45,226,166,.2);color:var(--em)}.g-complice .cp-badge.p{background:rgba(255,111,97,.2);color:var(--co)}
+.g-complice .cp-p-t{font-weight:900;font-size:1.05rem}.g-complice .cp-p-t small{font-weight:600;opacity:.75}
+.g-complice .cp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-complice .cp-opt{min-height:60px;padding:6px 8px;border-radius:16px;font-weight:700;font-size:.95rem;line-height:1.15;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.g-complice .cp-opt:active{transform:scale(.95);background:rgba(45,226,166,.3)}
+.g-complice .cp-opt.used{background:rgba(45,226,166,.18);opacity:.6}.g-complice .cp-opt[disabled]{opacity:.4}
+.g-complice .cp-pad .cp-words{grid-template-columns:1fr 1fr}
+.g-complice .cp-pad .cp-w{min-height:58px;font-size:1.1rem}
+.g-complice .cp-pad .cp-board.sm .cp-words{grid-template-columns:repeat(3,1fr)}
+.g-complice .cp-pad .cp-chip{font-size:1rem}
+.g-complice .cp-row{display:flex;gap:10px}.g-complice .cp-row .btn{flex:1}
+.g-complice .cp-ok{margin-top:4px}
+.g-complice .cp-hist{display:flex;flex-direction:column;gap:4px;max-height:30vh;overflow:auto;padding:6px}
+.g-complice .cp-hist div{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.07)}.g-complice .cp-hist .ok{background:rgba(61,220,74,.15)}
+@media (max-width:760px){.g-complice .cp-main{grid-template-columns:1fr}}

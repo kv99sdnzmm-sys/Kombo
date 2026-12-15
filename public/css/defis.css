@@ -1,0 +1,9 @@
+.g-defis .stack{gap:clamp(10px,2.4vmin,26px);padding:clamp(12px,3vmin,32px)}
+.g-defis{background:radial-gradient(circle at 20% 0,#b0207a33,transparent 55%),var(--bg)}
+.g-defis .df-cur{display:flex;align-items:center;gap:14px;justify-content:center;font-size:clamp(24px,5vmin,44px)}
+.g-defis .df-card{max-width:900px;margin:0 auto;padding:clamp(18px,4vmin,40px);border-radius:28px;background:linear-gradient(150deg,#ffb21e,#ff3fa4);color:#1b0a3a;box-shadow:0 20px 60px #0008;animation:dfIn .5s cubic-bezier(.2,1.4,.4,1)}
+.g-defis .df-card.q{background:linear-gradient(150deg,#1fa2ff,#6a2cf5);color:#fff}
+.g-defis .df-k{display:inline-block;font-weight:800;letter-spacing:.08em;font-size:clamp(12px,2vmin,18px);opacity:.85;margin-bottom:8px}
+.g-defis .df-t{font-size:clamp(20px,4.6vmin,44px);font-weight:800;line-height:1.2}
+.g-defis .df-verdict.win .h1{color:var(--green)}.g-defis .df-verdict.lose .h1{color:var(--red)}
+@keyframes dfIn{from{transform:rotate(-4deg) scale(.7);opacity:0}}

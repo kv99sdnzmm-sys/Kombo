@@ -41,3 +41,10 @@ Codes de salon à 4 lettres + limitation des essais par IP, messages WebSocket l
 npm test                              # moteurs des jeux + hub temps réel (vrais WebSocket)
 node test/e2e/play.js /tmp/shots      # parties complètes avec navigateur (Playwright), 1 écran + plusieurs téléphones
 ```
+
+## Jeux (22)
+Coopération : Code secret, La Mission, La Fabrique, La Crise, Synchro, Duo impossible, Le Complice, Escape game (solo possible).
+Chacun pour soi / équipes : Panique, Le Pont, Quiz éclair (solo « survie »), Les Alliances, Le Mélange, Le Marché, Le Caméléon, Connexions, Le Scénario, Projet impossible, La Négociation, Défis.
+Rôles secrets : Qui est le tueur ?, L'Imposteur.
+Chaque jeu a ses options (durée courte/normale/longue, thèmes…) et tire un contenu différent à chaque partie. « Comment jouer » (animation) est disponible sur chaque jeu ; une musique d'ambiance différente par univers (bouton 🔊/🔇).
+Tests : `npm test` (moteurs) et `node test/e2e/all.js <dossier>` (écran + téléphones réels dans Chromium).

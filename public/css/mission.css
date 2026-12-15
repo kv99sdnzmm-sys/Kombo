@@ -1,0 +1,146 @@
+/* LA MISSION — salle de contrôle : nuit bleu-vert, cyan néon, bandes de danger or */
+.g-mission{--mc:#2ef2d0;--ma:#ffb21e;--mr:#ff4d5e;
+  background:
+    linear-gradient(rgba(46,242,208,.05) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(46,242,208,.05) 1px,transparent 1px) 0 0/34px 34px,
+    radial-gradient(120% 80% at 50% 0%,#0b3a4a 0%,#06101f 65%,#030812 100%)}
+
+.g-mission .ms-scr{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,18px);min-height:0}
+.g-mission .ms-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.g-mission .ms-logo{font-weight:900;letter-spacing:.16em;font-size:clamp(1.1rem,3.4vmin,2.4rem);color:var(--mc);text-shadow:0 0 18px rgba(46,242,208,.6)}
+.g-mission .ms-pips{display:flex;gap:6px}
+.g-mission .ms-pips i{width:clamp(22px,3.4vmin,36px);height:clamp(22px,3.4vmin,36px);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.8em;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);transition:.4s}
+.g-mission .ms-pips i.ok{background:var(--mc);color:#032;border-color:var(--mc)}
+.g-mission .ms-pips i.ko{background:var(--mr);color:#fff;border-color:var(--mr)}
+.g-mission .ms-pips i.cur{border-color:var(--ma);animation:ms-pulse 1.4s infinite}
+@keyframes ms-pulse{50%{box-shadow:0 0 0 6px rgba(255,178,30,.25)}}
+.g-mission .ms-hr{display:flex;align-items:center;gap:16px}
+.g-mission .ms-score{font-weight:900;color:var(--ma);font-size:clamp(1rem,2.8vmin,2rem)}
+.g-mission .ms-lives{display:flex;gap:4px;font-size:clamp(1.1rem,3vmin,2rem)}
+.g-mission .ms-lives .on{color:var(--mr);filter:drop-shadow(0 0 8px rgba(255,77,94,.7))}
+.g-mission .ms-lives .off{color:rgba(255,255,255,.2)}
+.g-mission .ms-stars b{font-size:1em;color:rgba(255,255,255,.2);transition:.4s}
+.g-mission .ms-stars b.on{color:var(--ma);text-shadow:0 0 14px rgba(255,178,30,.8);animation:ms-pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes ms-pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+
+.g-mission .ms-time{display:flex;align-items:center;gap:12px}
+.g-mission .ms-time .tbar{flex:1;height:clamp(8px,1.4vmin,14px)}
+.g-mission .ms-time .secs{font-weight:900;font-size:clamp(1.1rem,3vmin,2rem);min-width:2.2em;text-align:right;color:var(--mc)}
+
+/* briefing */
+.g-mission .ms-brief{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vmin,20px);text-align:center;padding:0 3vmin;animation:ms-up .6s both}
+.g-mission .ms-bicon{font-size:clamp(3.5rem,14vmin,9rem);animation:ms-float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(46,242,208,.5))}
+@keyframes ms-float{50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes ms-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.g-mission .ms-bnum{letter-spacing:.3em;font-weight:800;color:var(--ma);font-size:clamp(.8rem,2.2vmin,1.4rem);text-transform:uppercase}
+.g-mission .ms-btitle{margin:0;font-size:clamp(2rem,8vmin,5.5rem);font-weight:900;line-height:1;text-transform:uppercase}
+.g-mission .ms-bintro{margin:0;font-size:clamp(1.05rem,3vmin,2rem);opacity:.9;max-width:34ch}
+.g-mission .ms-goal{margin:0;padding:.7em 1.2em;border-radius:14px;background:rgba(46,242,208,.1);border:1px solid rgba(46,242,208,.35);font-size:clamp(1rem,2.6vmin,1.7rem);max-width:44ch;font-weight:700}
+.g-mission .ms-warn{padding:.5em 1.2em;border-radius:10px;font-weight:800;font-size:clamp(.85rem,2.1vmin,1.3rem);color:#1a1200;
+  background:repeating-linear-gradient(-45deg,var(--ma) 0 16px,#ffd56a 16px 32px)}
+.g-mission .ms-ready{font-size:clamp(1.1rem,3vmin,2rem)}.g-mission .ms-ready b{color:var(--mc);font-size:1.4em}
+.g-mission .ms-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.g-mission .ms-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:rgba(255,255,255,.08);border:2px solid transparent;transition:.3s;font-size:clamp(.85rem,2vmin,1.3rem)}
+.g-mission .ms-chip.ok{border-color:var(--mc);background:rgba(46,242,208,.15)}
+.g-mission .ms-chip.off{opacity:.35}
+.g-mission .ms-chip em{font-style:normal;color:var(--mc);font-weight:900}
+.g-mission .ms-brief .ms-time,.g-mission .ms-done .ms-time{width:min(90%,900px)}
+
+/* jeu */
+.g-mission .ms-play{flex:1;display:flex;flex-direction:column;gap:clamp(8px,2vmin,24px);min-height:0}
+.g-mission .ms-ptop{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.g-mission .ms-ptype{padding:.25em .8em;border-radius:99px;background:rgba(46,242,208,.15);color:var(--mc);font-weight:800;font-size:clamp(.8rem,2vmin,1.3rem)}
+.g-mission .ms-ptitle{font-weight:900;font-size:clamp(1.2rem,3.6vmin,2.6rem);text-transform:uppercase}
+.g-mission .ms-err{margin-left:auto;color:var(--mr);font-weight:900;font-size:clamp(.9rem,2.4vmin,1.6rem);animation:ms-shake .5s}
+@keyframes ms-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.g-mission .ms-widget{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,26px);
+  border-radius:22px;background:rgba(0,0,0,.28);border:1px solid rgba(46,242,208,.2);padding:2vmin;box-shadow:inset 0 0 60px rgba(46,242,208,.06)}
+.g-mission .ms-sub{opacity:.75;font-size:clamp(.9rem,2.2vmin,1.5rem);text-align:center}
+.g-mission .ms-code,.g-mission .ms-nums,.g-mission .ms-sync{display:flex;flex-wrap:wrap;gap:clamp(8px,1.8vmin,20px);justify-content:center}
+.g-mission .ms-slot,.g-mission .ms-num{width:clamp(46px,11vmin,120px);height:clamp(60px,14vmin,150px);display:grid;place-items:center;border-radius:14px;font-weight:900;
+  font-size:clamp(1.8rem,8vmin,5rem);background:rgba(255,255,255,.06);border:3px dashed rgba(255,255,255,.25);transition:.3s}
+.g-mission .ms-slot.f,.g-mission .ms-num.f{border:3px solid var(--mc);background:rgba(46,242,208,.15);color:var(--mc);animation:ms-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.g-mission .ms-cat{letter-spacing:.2em;text-transform:uppercase;color:var(--ma);font-weight:800;font-size:clamp(.8rem,2vmin,1.3rem)}
+.g-mission .ms-phrase{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,16px);justify-content:center;max-width:95%}
+.g-mission .ms-frag{min-width:clamp(70px,12vmin,160px);padding:.4em .8em;border-radius:12px;font-weight:800;font-size:clamp(1.1rem,3.8vmin,2.6rem);background:rgba(255,255,255,.06);border:3px dashed rgba(255,255,255,.25);text-align:center}
+.g-mission .ms-frag u{display:inline-block;width:2.4em;height:1em;vertical-align:middle}
+.g-mission .ms-frag.f{border:3px solid var(--mc);background:rgba(46,242,208,.15);animation:ms-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.g-mission .ms-q{font-weight:900;text-align:center;font-size:clamp(1.4rem,5vmin,3.4rem);max-width:26ch;line-height:1.1}
+.g-mission .ms-q.sm{font-size:1.15rem;max-width:none;margin:2px 0}
+.g-mission .ms-choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vmin,18px);width:min(100%,1100px)}
+.g-mission .ms-choice{position:relative;display:flex;align-items:center;gap:12px;padding:.7em 1em;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);font-weight:800;font-size:clamp(1rem,3vmin,2rem)}
+.g-mission .ms-choice i{font-style:normal;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--mc);color:#032;font-weight:900;flex:none}
+.g-mission .ms-choice em,.g-mission .ms-opt em{font-style:normal;margin-left:auto;background:var(--ma);color:#201400;border-radius:99px;min-width:1.6em;text-align:center;font-weight:900;padding:0 .4em}
+.g-mission .ms-choice.struck,.g-mission .ms-opt.struck{opacity:.3;text-decoration:line-through}
+.g-mission .ms-ring{width:clamp(40px,10vmin,100px);height:clamp(40px,10vmin,100px);border-radius:50%;border:5px dashed rgba(255,255,255,.3);transition:.4s}
+.g-mission .ms-ring.f{border:5px solid var(--mc);background:radial-gradient(circle,rgba(46,242,208,.6),rgba(46,242,208,.1));box-shadow:0 0 30px rgba(46,242,208,.6);animation:ms-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+
+/* fin de mission */
+.g-mission .ms-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,24px);text-align:center;animation:ms-up .5s both}
+.g-mission .ms-verdict{font-weight:900;font-size:clamp(2rem,9vmin,6rem);letter-spacing:.06em}
+.g-mission .ms-done.ok .ms-verdict{color:var(--mc);text-shadow:0 0 30px rgba(46,242,208,.6)}
+.g-mission .ms-done.ko .ms-verdict{color:var(--mr);text-shadow:0 0 30px rgba(255,77,94,.6)}
+.g-mission .ms-done .ms-stars{font-size:clamp(2rem,8vmin,5rem)}
+.g-mission .ms-sol{padding:.5em 1.2em;border-radius:14px;background:rgba(255,255,255,.08)}
+.g-mission .ms-sol span{display:block;opacity:.7;font-size:clamp(.8rem,2vmin,1.2rem)}
+.g-mission .ms-sol b{font-size:clamp(1.2rem,4vmin,2.6rem);letter-spacing:.1em}
+.g-mission .ms-reveal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1200px}
+.g-mission .ms-rv{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);text-align:left;animation:ms-up .5s both}
+.g-mission .ms-rv b{display:block;font-size:clamp(.9rem,2.2vmin,1.4rem)}
+.g-mission .ms-rv span{opacity:.8;font-size:clamp(.75rem,1.8vmin,1.1rem)}
+
+/* manette */
+.g-mission.pad{padding-bottom:calc(var(--sab) + 12px)}
+.g-mission .ms-pad{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.g-mission .ms-padtop{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.g-mission .ms-padtop b{color:var(--ma)}
+.g-mission .ms-roles{display:flex;flex-direction:column;gap:8px}
+.g-mission .ms-role{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(46,242,208,.1);border:2px solid rgba(46,242,208,.4)}
+.g-mission .ms-role.mech{background:rgba(255,178,30,.12);border-color:rgba(255,178,30,.55)}
+.g-mission .ms-ri{font-size:2.2rem}
+.g-mission .ms-role b{display:block;font-size:1rem;color:var(--mc)}
+.g-mission .ms-role.mech b{color:var(--ma)}
+.g-mission .ms-role p{margin:3px 0 0;font-size:1.05rem;font-weight:700;line-height:1.25}
+.g-mission .ms-roles.sm .ms-role{padding:6px 10px}.g-mission .ms-roles.sm .ms-ri{font-size:1.4rem}.g-mission .ms-roles.sm b{font-size:.85rem}
+.g-mission .ms-ptitle2{margin:0;text-align:center;font-size:1.6rem;font-weight:900;text-transform:uppercase}
+.g-mission .ms-pad .ms-bnum{text-align:center;font-size:.8rem}
+.g-mission .ms-go{min-height:64px;font-size:1.3rem;margin-top:auto}
+.g-mission .ms-secret{padding:12px;border-radius:16px;background:rgba(0,0,0,.35);border:2px solid var(--mc);text-align:center}
+.g-mission .ms-secret.hid{border-style:dashed;border-color:var(--ma)}
+.g-mission .ms-secret p{margin:0 0 8px}
+.g-mission .ms-peek{min-height:60px;width:100%}
+.g-mission .ms-peekbar{margin-bottom:8px}
+.g-mission .ms-sl{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.g-mission .ms-digs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.g-mission .ms-dig{min-width:76px;padding:6px 12px;border-radius:14px;background:rgba(46,242,208,.15);animation:ms-pop .4s both}
+.g-mission .ms-dig small{display:block;opacity:.7}.g-mission .ms-dig b{font-size:2.8rem;color:var(--mc);line-height:1}
+.g-mission .ms-hint{padding:10px;border-radius:12px;background:rgba(255,178,30,.14);font-weight:800;font-size:1.05rem;margin-top:6px}
+.g-mission .ms-block{padding:10px;border-radius:12px;background:rgba(255,77,94,.18);border:1px solid var(--mr);font-weight:700;text-align:center}
+.g-mission .ms-cd{text-align:center;opacity:.8;font-size:.85rem}
+.g-mission .ms-entry{display:flex;gap:6px;justify-content:center}
+.g-mission .ms-entry span{width:38px;height:48px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.08);font-weight:900;font-size:1.6rem}
+.g-mission .ms-entry span.f{background:rgba(46,242,208,.2);color:var(--mc)}
+.g-mission .ms-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g-mission .ms-k{min-height:64px;border-radius:16px;font-size:1.9rem;font-weight:900;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)}
+.g-mission .ms-k:active{transform:scale(.94);background:rgba(46,242,208,.3)}
+.g-mission .ms-k[disabled],.g-mission .ms-big[disabled],.g-mission .ms-opt[disabled]{opacity:.35}
+.g-mission .ms-list{display:flex;flex-direction:column;gap:10px}
+.g-mission .ms-list.nums{flex-direction:row;flex-wrap:wrap}
+.g-mission .ms-big{min-height:64px;padding:12px 16px;border-radius:16px;font-size:1.25rem;font-weight:800;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(46,242,208,.3),rgba(46,242,208,.12));border:2px solid var(--mc)}
+.g-mission .ms-big.num{flex:1 1 40%;font-size:2.6rem;font-weight:900}
+.g-mission .ms-big.done{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);text-decoration:line-through}
+.g-mission .ms-big:active,.g-mission .ms-opt:active{transform:scale(.97)}
+.g-mission .ms-qopts{display:flex;flex-direction:column;gap:10px}
+.g-mission .ms-opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:16px;font-size:1.15rem;font-weight:800;text-align:left;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22)}
+.g-mission .ms-opt i{font-style:normal;width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%;background:var(--mc);color:#032;flex:none}
+.g-mission .ms-opt.mine{border-color:var(--ma);background:rgba(255,178,30,.2)}
+.g-mission .ms-syncinfo{text-align:center;font-weight:800;color:var(--ma)}
+.g-mission .ms-tap{flex:1;min-height:42vh;border-radius:28px;font-size:3.4rem;font-weight:900;letter-spacing:.08em;color:#032;background:radial-gradient(circle at 50% 30%,#8fffe8,var(--mc));border:0;box-shadow:0 10px 40px rgba(46,242,208,.45)}
+.g-mission .ms-tap:active{transform:scale(.96)}
+.g-mission .ms-tap.on{background:radial-gradient(circle at 50% 30%,#ffe29a,var(--ma))}
+.g-mission .ms-padverdict{text-align:center;font-size:2.4rem;font-weight:900;margin-top:12vh}
+.g-mission .ms-padverdict.ok{color:var(--mc)}.g-mission .ms-padverdict.ko{color:var(--mr)}
+.g-mission .ms-pad .ms-stars{text-align:center;font-size:3rem}
+.g-mission .ms-pad .ms-time{margin-top:auto}
+@media (max-width:700px){.g-mission .ms-choices{grid-template-columns:1fr}.g-mission .ms-pips{order:3;width:100%;justify-content:center}}

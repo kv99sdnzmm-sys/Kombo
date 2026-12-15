@@ -1,0 +1,91 @@
+/* QUI EST LE TUEUR ? — noir encre, rouge sang, lune pâle, brume cinématographique */
+.g-tueur{--blood:#c1121f;--moon:#e8edf7;--fog:rgba(180,190,220,.08);
+  background:radial-gradient(120% 80% at 50% 0%,#1a1030 0%,#08060f 60%,#020104 100%)}
+.g-tueur::after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 30% at 20% 70%,var(--fog),transparent),radial-gradient(50% 30% at 80% 40%,var(--fog),transparent);animation:tu-fog 18s ease-in-out infinite alternate}
+@keyframes tu-fog{to{transform:translateX(8%) scale(1.1)}}
+.g-tueur .tu-set-village{--blood:#d9480f;--moon:#fff1d6}
+.g-tueur .tu-set-station{--blood:#00b8d9;--moon:#d6f6ff}
+.g-tueur .tu-scr,.g-tueur .tu-pad{position:relative;z-index:1}
+.g-tueur .tu-scr{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,20px);min-height:0}
+.g-tueur .tu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.g-tueur .tu-logo{font-weight:900;letter-spacing:.2em;font-size:clamp(1rem,3.2vmin,2.2rem);color:var(--blood);text-shadow:0 0 22px var(--blood)}
+.g-tueur .tu-set{font-weight:700;opacity:.85;font-size:clamp(.9rem,2.6vmin,1.8rem)}
+.g-tueur .tu-day{font-size:clamp(.95rem,2.8vmin,1.9rem);font-weight:700}
+.g-tueur .tu-day b{color:var(--moon);font-size:1.3em}
+.g-tueur .tu-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vmin,26px);text-align:center;animation:tu-in .8s cubic-bezier(.2,1,.3,1) both}
+@keyframes tu-in{from{opacity:0;transform:translateY(18px) scale(.98);filter:blur(6px)}}
+.g-tueur .tu-title{font-weight:900;font-size:clamp(1.5rem,6vmin,4.2rem);line-height:1.1;max-width:min(94%,1300px);margin:0;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.g-tueur .tu-title.red{color:#ff6b78}
+.g-tueur .tu-sub{font-size:clamp(.9rem,2.6vmin,1.8rem);opacity:.8;margin:0}
+.g-tueur .tu-night{background:radial-gradient(60% 50% at 50% 30%,rgba(60,70,140,.25),transparent 70%)}
+.g-tueur .tu-moon{width:clamp(110px,26vmin,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--moon) 40%,#8b94b8 100%);box-shadow:0 0 80px 20px rgba(200,210,255,.35);animation:tu-moon 6s ease-in-out infinite alternate;position:relative}
+.g-tueur .tu-moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 30%,transparent 55%,rgba(5,3,15,.55) 56%);}
+.g-tueur .tu-moon.sm{width:80px}
+@keyframes tu-moon{from{transform:translateY(0);box-shadow:0 0 60px 10px rgba(200,210,255,.25)}to{transform:translateY(-10px);box-shadow:0 0 110px 30px rgba(200,210,255,.4)}}
+.g-tueur .tu-cast{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,18px);justify-content:center;max-width:100%}
+.g-tueur .tu-pl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:clamp(6px,1.2vmin,14px);border-radius:16px;background:rgba(255,255,255,.06);border:2px solid transparent;min-width:clamp(80px,13vmin,150px);position:relative;transition:.4s}
+.g-tueur .tu-pl b{font-size:clamp(.8rem,2.2vmin,1.5rem);max-width:10ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-tueur .tu-pl.ok{border-color:#9fe6ff;background:rgba(159,230,255,.12)}
+.g-tueur .tu-pl.dead{opacity:.55;filter:grayscale(1)}
+.g-tueur .tu-pl.dead .x{position:absolute;top:4px;right:8px;color:var(--blood);font-size:1.4em;text-shadow:0 0 10px #000}
+.g-tueur .tu-pl.off{outline:2px dashed rgba(255,255,255,.3)}
+.g-tueur .tu-rt{font-size:clamp(.7rem,1.8vmin,1.2rem);font-weight:800}
+.g-tueur .tu-revrole{font-size:clamp(1rem,3.4vmin,2.4rem);font-weight:900;animation:tu-in 1s .6s both}
+.g-tueur .tu-dawn{display:flex;flex-direction:column;align-items:center;gap:14px}
+.g-tueur .tu-victim{position:relative;animation:tu-fall 1.2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tu-fall{from{transform:translateY(-60px) rotate(-12deg);opacity:0}}
+.g-tueur .tu-victim .av{box-shadow:0 0 0 6px var(--blood),0 0 60px var(--blood);filter:grayscale(.8)}
+.g-tueur .tu-cross{position:absolute;right:-14px;bottom:-10px;font-size:3.4rem;color:var(--blood);text-shadow:0 0 20px #000}
+.g-tueur .tu-sun{font-size:clamp(4rem,16vmin,9rem);animation:tu-moon 4s infinite alternate}
+.g-tueur .tu-time{display:flex;align-items:center;gap:12px;width:min(90%,900px);margin:6px auto}
+.g-tueur .tu-time .tbar{flex:1;height:10px}
+.g-tueur .tu-time .tbar>i{background:linear-gradient(90deg,var(--blood),var(--moon))}
+.g-tueur .tu-time .secs{font-weight:900;font-size:clamp(1.1rem,3.6vmin,2.4rem);min-width:2ch}
+.g-tueur .tu-tally{display:grid;gap:6px;width:min(94%,900px)}
+.g-tueur .tu-tr{display:grid;grid-template-columns:minmax(90px,25%) 1fr 2ch auto;gap:10px;align-items:center;font-size:clamp(.85rem,2.4vmin,1.6rem);text-align:left}
+.g-tueur .tu-tr .bar{height:14px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.g-tueur .tu-tr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),#ff8a96);animation:tu-grow .8s both;transform-origin:left}
+@keyframes tu-grow{from{transform:scaleX(0)}}
+.g-tueur .tu-tr .vs{display:flex;gap:2px}
+.g-tueur .tu-tr .c{font-weight:900}
+
+/* manette */
+.g-tueur .tu-pad{display:flex;flex-direction:column;gap:12px;min-height:100%;animation:tu-in .6s both}
+.g-tueur .tu-padhead{display:flex;justify-content:space-between;font-weight:700;opacity:.85;font-size:.9rem}
+.g-tueur .tu-hold{min-height:56px;border-radius:18px;border:2px solid var(--rc,#fff);background:rgba(0,0,0,.4);color:#fff;font-weight:800;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 0 24px -6px var(--rc)}
+.g-tueur .tu-hold:not(.compact){min-height:260px;font-size:1.2rem;background:repeating-linear-gradient(45deg,#1a1030 0 12px,#120a22 12px 24px)}
+.g-tueur .tu-hold .rev{display:none;flex-direction:column;align-items:center;gap:6px;padding:10px}
+.g-tueur .tu-hold .rev i{font-style:normal;font-size:3.2rem}
+.g-tueur .tu-hold .rev b{font-size:1.7rem;color:var(--rc);text-transform:uppercase;letter-spacing:.08em}
+.g-tueur .tu-hold .rev em{font-style:normal;font-size:.95rem;opacity:.9;font-weight:500}
+.g-tueur .tu-hold.compact .rev{flex-direction:row;justify-content:center}
+.g-tueur .tu-hold.compact .rev i{font-size:1.4rem}.g-tueur .tu-hold.compact .rev b{font-size:1.1rem}
+.g-tueur .tu-hold:active .cover{display:none}
+.g-tueur .tu-hold:active .rev{display:flex}
+.g-tueur .tu-act{width:100%;min-height:64px}
+.g-tueur .tu-ask{margin:4px 0}
+.g-tueur .tu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-tueur .tu-tb{min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);color:#fff;font-size:1rem;font-weight:700;text-align:left;transition:.15s}
+.g-tueur .tu-tb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.g-tueur .tu-tb:active{transform:scale(.96)}
+.g-tueur .tu-tb.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 28%,transparent);box-shadow:0 0 22px -4px var(--rc);transform:scale(1.03)}
+.g-tueur .tu-skip{min-height:60px;border-radius:16px;border:2px dashed rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700;font-size:1rem}
+.g-tueur .tu-skip.on{border-style:solid;border-color:var(--moon);background:rgba(255,255,255,.14)}
+.g-tueur .tu-mates{text-align:center;font-size:.9rem;padding:8px;border-radius:12px;background:rgba(193,18,31,.18);border:1px solid var(--blood)}
+.g-tueur .tu-sleep{text-align:center;padding:18px;border-radius:20px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;gap:8px}
+.g-tueur .tu-intel{padding:12px;border-radius:16px;background:rgba(77,184,255,.1);border:1px solid rgba(77,184,255,.4)}
+.g-tueur .tu-intel h3{margin:0 0 6px;font-size:1rem}
+.g-tueur .tu-ir{padding:6px 10px;border-radius:10px;margin-top:4px;font-size:.95rem}
+.g-tueur .tu-ir.bad{background:rgba(255,42,61,.28);font-weight:800}.g-tueur .tu-ir.ok{background:rgba(61,220,138,.18)}
+.g-tueur .tu-spec{padding:12px;border-radius:16px;background:rgba(255,255,255,.06)}
+.g-tueur .tu-spec h3{margin:0}
+.g-tueur .tu-sroles{display:grid;gap:4px;margin-top:8px}
+.g-tueur .tu-sr{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.g-tueur .tu-sr b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-tueur .tu-sr.dead{opacity:.5;text-decoration:line-through}
+.g-tueur .tu-live{margin-top:8px;padding:8px;border-radius:10px;background:rgba(193,18,31,.2);font-size:.9rem}
+.g-tueur.tu-reveal,.tu-reveal.g-tueur{background:rgba(0,0,0,.35);border-radius:16px;padding:14px;margin:10px 0;width:min(100%,520px)}
+.tu-reveal.g-tueur h3{margin:0 0 8px}
+.tu-reveal .tu-rr{display:flex;align-items:center;gap:8px;padding:3px 0}
+.tu-reveal .tu-rr b{flex:1;text-align:left}
+@media (prefers-reduced-motion:reduce){.g-tueur *,.g-tueur::after{animation:none!important}}

@@ -35,7 +35,7 @@ class Client {
   await test('HTTP : accueil, meta, QR code, pas de traversée de répertoire', async () => {
     const get = p => fetch(`http://localhost:${port}${p}`);
     assert.strictEqual((await get('/')).status, 200);
-    const meta = await (await get('/api/meta')).json(); assert.ok(meta.games.length === 3 && meta.avatars.length >= 12);
+    const meta = await (await get('/api/meta')).json(); assert.ok(meta.games.length === 22 && meta.avatars.length >= 12);
     const qr = await get('/qr/ABCD.svg'); assert.strictEqual(qr.headers.get('content-type'), 'image/svg+xml'); assert.ok((await qr.text()).includes('<svg'));
     assert.strictEqual((await get('/..%2f..%2fetc/passwd')).status, 404 === 404 ? (await get('/..%2f..%2fetc/passwd')).status : 0);
     const r = await get('/%2e%2e/package.json'); assert.ok(r.status === 403 || r.status === 404, 'status ' + r.status);

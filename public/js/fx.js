@@ -67,7 +67,7 @@
   };
 
   /* Son facultatif : désactivé par défaut. */
-  let on = false, actx; try { on = localStorage.getItem('kombo-snd') === '1'; } catch (e) { }
+  let on = true, actx; try { on = localStorage.getItem('kombo-snd') !== '0'; } catch (e) { }
   K.sound = { get on() { return on; }, set(v) { on = !!v; try { localStorage.setItem('kombo-snd', on ? '1' : '0'); } catch (e) { } } };
   K.tone = function (freqs, dur = .18, type = 'sine', vol = .12) {
     if (!on) return;
